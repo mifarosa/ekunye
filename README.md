@@ -112,3 +112,12 @@ Each entry is stored as:
 `holder` is the account holder's name, used only by IBAN entries on the big display; it is empty everywhere else.
 
 Every record loaded from storage or a backup passes through `normalizeItem`, so older data keeps loading safely. When extending the format, only add fields with defaults; never rename a field or make one required.
+
+## Tests
+
+```bash
+npm test
+```
+
+No install needed: the tests use Node's built-in runner (Node 22+) and cover the encryption, the
+cloud merge (`js/sync-core.js`) and the PIN lock helpers (`js/lock.js`).
